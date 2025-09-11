@@ -219,6 +219,15 @@ export default function HomePage() {
               <div className="flex gap-8">
                 <a
                   className="contents"
+                  href="mailto:contact@example.com"
+                  target="_blank"
+                >
+                  <ButtonUI variant="tertiary">
+                    Contact us
+                  </ButtonUI>
+                </a>
+                <a
+                  className="contents"
                   href="https://github.com/mendableai/open-lovable"
                   target="_blank"
                 >

@@ -8,18 +8,11 @@ import { toast } from "sonner";
 
 // Import shared components
 import { Connector } from "@/components/shared/layout/curvy-rect";
-import HeroFlame from "@/components/shared/effects/flame/hero-flame";
-import AsciiExplosion from "@/components/shared/effects/flame/ascii-explosion";
 import { HeaderProvider } from "@/components/shared/header/HeaderContext";
 
 // Import hero section components
-import HomeHeroBackground from "@/components/app/(home)/sections/hero/Background/Background";
-import { BackgroundOuterPiece } from "@/components/app/(home)/sections/hero/Background/BackgroundOuterPiece";
-import HomeHeroBadge from "@/components/app/(home)/sections/hero/Badge/Badge";
-import HomeHeroPixi from "@/components/app/(home)/sections/hero/Pixi/Pixi";
 import HomeHeroTitle from "@/components/app/(home)/sections/hero/Title/Title";
 import HeroInputSubmitButton from "@/components/app/(home)/sections/hero-input/Button/Button";
-// import Globe from "@/components/app/(home)/sections/hero-input/_svg/Globe";
 
 // Import header components
 import HeaderBrandKit from "@/components/shared/header/BrandKit/BrandKit";
@@ -232,247 +225,246 @@ export default function HomePage() {
           </HeaderWrapper>
         </div>
 
-        {/* Hero Section */}
-        <section className="overflow-x-clip" id="home-hero">
-          <div className="pt-28 lg:pt-254 lg:-mt-100 pb-115 relative" id="hero-content">
-            <HomeHeroPixi />
-            <HeroFlame />
-            <BackgroundOuterPiece />
-            <HomeHeroBackground />
+        {/* Hero Section - Two Column Layout */}
+        <section className="overflow-hidden min-h-screen" id="home-hero">
+          <div className="flex h-screen" id="hero-content">
+            {/* Left Column - Content */}
+            <div className="w-[60%] bg-white flex flex-col justify-between p-16 lg:p-24">
+              {/* Logo at top */}
+              <div className="flex-shrink-0">
+                <HeaderBrandKit />
+              </div>
 
-            <div className="relative container px-16">
-              <HomeHeroBadge />
-              <HomeHeroTitle />
-              <p className="text-center text-body-large">
-                Re-imagine any website, in seconds.
-              </p>
-              <Link
-                className="bg-black-alpha-4 hover:bg-black-alpha-6 rounded-6 px-8 lg:px-6 text-label-large h-30 lg:h-24 block mt-8 mx-auto w-max gap-4 transition-all"
-                href="#"
-                onClick={(e) => e.preventDefault()}
-              >
-                Powered by Firecrawl.
-              </Link>
-            </div>
-          </div>
-
-          {/* Mini Playground Input */}
-          <div className="container lg:contents !p-16 relative -mt-90">
-            <div className="absolute top-0 left-[calc(50%-50vw)] w-screen h-1 bg-border-faint lg:hidden" />
-            <div className="absolute bottom-0 left-[calc(50%-50vw)] w-screen h-1 bg-border-faint lg:hidden" />
-            <Connector className="-top-10 -left-[10.5px] lg:hidden" />
-            <Connector className="-top-10 -right-[10.5px] lg:hidden" />
-            <Connector className="-bottom-10 -left-[10.5px] lg:hidden" />
-            <Connector className="-bottom-10 -right-[10.5px] lg:hidden" />
-
-            {/* Hero Input Component */}
-            <div className="max-w-552 mx-auto z-[11] lg:z-[2]">
-              <div className="rounded-20 -mt-30 lg:-mt-30">
-                <div
-                  className="bg-white rounded-20"
-                  style={{
-                    boxShadow:
-                      "0px 0px 44px 0px rgba(0, 0, 0, 0.02), 0px 88px 56px -20px rgba(0, 0, 0, 0.03), 0px 56px 56px -20px rgba(0, 0, 0, 0.02), 0px 32px 32px -20px rgba(0, 0, 0, 0.03), 0px 16px 24px -12px rgba(0, 0, 0, 0.03), 0px 0px 0px 1px rgba(0, 0, 0, 0.05), 0px 0px 0px 10px #F9F9F9",
-                  }}
-                >
-
-                <div className="p-16 flex gap-12 items-center w-full relative bg-white rounded-20">
-                  {/* Show different UI when search results are displayed */}
-                  {hasSearched && searchResults.length > 0 && !isFadingOut ? (
-                    <>
-                      {/* Selection mode icon */}
-                      <svg 
-                        width="20" 
-                        height="20" 
-                        viewBox="0 0 20 20" 
-                        fill="none" 
-                        xmlns="http://www.w3.org/2000/svg"
-                        className="opacity-40 flex-shrink-0"
-                      >
-                        <rect x="2" y="4" width="7" height="5" rx="1" stroke="currentColor" strokeWidth="1.5"/>
-                        <rect x="11" y="4" width="7" height="5" rx="1" stroke="currentColor" strokeWidth="1.5"/>
-                        <rect x="2" y="11" width="7" height="5" rx="1" stroke="currentColor" strokeWidth="1.5"/>
-                        <rect x="11" y="11" width="7" height="5" rx="1" stroke="currentColor" strokeWidth="1.5"/>
-                      </svg>
-                      
-                      {/* Selection message */}
-                      <div className="flex-1 text-body-input text-accent-black">
-                        Select which site to clone from the results below
-                      </div>
-                      
-                      {/* Search again button */}
-                      <button
-                        onClick={(e) => {
-                          e.preventDefault();
-                          setIsFadingOut(true);
-                          setTimeout(() => {
-                            setSearchResults([]);
-                            setHasSearched(false);
-                            setShowSearchTiles(false);
-                            setIsFadingOut(false);
-                            setUrl('');
-                          }, 500);
-                        }}
-                        className="button relative rounded-10 px-12 py-8 text-label-medium font-medium flex items-center justify-center gap-6 bg-gray-100 hover:bg-gray-200 text-gray-700 active:scale-[0.995] transition-all"
-                      >
-                        <svg 
-                          width="16" 
-                          height="16" 
-                          viewBox="0 0 16 16" 
-                          fill="none" 
-                          xmlns="http://www.w3.org/2000/svg"
-                          className="opacity-60"
-                        >
-                          <path d="M14 14L10 10M11 6.5C11 9 9 11 6.5 11C4 11 2 9 2 6.5C2 4 4 2 6.5 2C9 2 11 4 11 6.5Z" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
-                        </svg>
-                        <span>Search Again</span>
-                      </button>
-                    </>
-                  ) : (
-                    <>
-                      {isURL(url) ? (
-                        // Scrape icon for URLs
-                        <svg 
-                          width="20" 
-                          height="20" 
-                          viewBox="0 0 20 20" 
-                          fill="none" 
-                          xmlns="http://www.w3.org/2000/svg"
-                          className="opacity-40 flex-shrink-0"
-                        >
-                          <rect x="3" y="3" width="14" height="14" rx="2" stroke="currentColor" strokeWidth="1.5"/>
-                          <path d="M7 10L9 12L13 8" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
-                        </svg>
-                      ) : (
-                        // Search icon for search terms
-                        <svg 
-                          width="20" 
-                          height="20" 
-                          viewBox="0 0 20 20" 
-                          fill="none" 
-                          xmlns="http://www.w3.org/2000/svg"
-                          className="opacity-40 flex-shrink-0"
-                        >
-                          <circle cx="8.5" cy="8.5" r="5.5" stroke="currentColor" strokeWidth="1.5"/>
-                          <path d="M12.5 12.5L16.5 16.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
-                        </svg>
-                      )}
-                      <input
-                        className="flex-1 bg-transparent text-body-input text-accent-black placeholder:text-black-alpha-48 focus:outline-none focus:ring-0 focus:border-transparent"
-                        placeholder="Enter URL or search term..."
-                        type="text"
-                        value={url}
-                        disabled={isSearching}
-                        onChange={(e) => {
-                          const value = e.target.value;
-                          setUrl(value);
-                          setIsValidUrl(validateUrl(value));
-                          // Reset search state when input changes
-                          if (value.trim() === "") {
-                            setShowSearchTiles(false);
-                            setHasSearched(false);
-                            setSearchResults([]);
-                          }
-                        }}
-                        onKeyDown={(e) => {
-                          if (e.key === "Enter" && !isSearching) {
-                            e.preventDefault();
-                            handleSubmit();
-                          }
-                        }}
-                        onFocus={() => {
-                          if (url.trim() && !isURL(url) && searchResults.length > 0) {
-                            setShowSearchTiles(true);
-                          }
-                        }}
-                      />
-                      <div
-                        onClick={(e) => {
-                          e.preventDefault();
-                          if (!isSearching) {
-                            handleSubmit();
-                          }
-                        }}
-                        className={isSearching ? 'pointer-events-none' : ''}
-                      >
-                        <HeroInputSubmitButton 
-                          dirty={url.length > 0} 
-                          buttonText={isURL(url) ? 'Scrape Site' : 'Search'} 
-                          disabled={isSearching}
-                        />
-                      </div>
-                    </>
-                  )}
+              {/* Centered content */}
+              <div className="flex-1 flex flex-col justify-center max-w-[500px] mx-auto w-full gap-8">
+                <div className="mb-8">
+                  <HomeHeroTitle />
                 </div>
 
+                {/* Input Component */}
+                <div className="w-full">
+                  <div
+                    className="bg-white rounded-20"
+                    style={{
+                      boxShadow:
+                        "0px 0px 44px 0px rgba(0, 0, 0, 0.02), 0px 88px 56px -20px rgba(0, 0, 0, 0.03), 0px 56px 56px -20px rgba(0, 0, 0, 0.02), 0px 32px 32px -20px rgba(0, 0, 0, 0.03), 0px 16px 24px -12px rgba(0, 0, 0, 0.03), 0px 0px 0px 1px rgba(0, 0, 0, 0.05), 0px 0px 0px 10px #F9F9F9",
+                    }}
+                  >
+                    <div className="p-16 flex gap-12 items-center w-full relative bg-white rounded-20">
+                      {hasSearched && searchResults.length > 0 && !isFadingOut ? (
+                        <>
+                          <svg
+                            width="20"
+                            height="20"
+                            viewBox="0 0 20 20"
+                            fill="none"
+                            xmlns="http://www.w3.org/2000/svg"
+                            className="opacity-40 flex-shrink-0"
+                          >
+                            <rect x="2" y="4" width="7" height="5" rx="1" stroke="currentColor" strokeWidth="1.5"/>
+                            <rect x="11" y="4" width="7" height="5" rx="1" stroke="currentColor" strokeWidth="1.5"/>
+                            <rect x="2" y="11" width="7" height="5" rx="1" stroke="currentColor" strokeWidth="1.5"/>
+                            <rect x="11" y="11" width="7" height="5" rx="1" stroke="currentColor" strokeWidth="1.5"/>
+                          </svg>
 
-                {/* Options Section - Only show when valid URL */}
-                <div className={`overflow-hidden transition-all duration-500 ease-in-out ${
-                  isValidUrl ? 'max-h-[200px] opacity-100' : 'max-h-0 opacity-0'
-                }`}>
-                  <div className="p-[28px]">
-                    <div className="border-t border-gray-100 bg-white">
-                      {/* Style Selector */}
-                      <div className={`mb-2 pt-4 transition-all duration-300 transform ${
-                        isValidUrl ? 'translate-y-0 opacity-100' : '-translate-y-2 opacity-0'
-                      }`} style={{ transitionDelay: '100ms' }}>
-                        <div className="grid grid-cols-4 gap-1">
-                          {styles.map((style, index) => (
-                            <button
-                              key={style.id}
-                              onClick={() => setSelectedStyle(style.id)}
-                              className={`
-                                py-2.5 px-2 rounded text-[10px] font-medium border transition-all text-center
-                                ${selectedStyle === style.id 
-                                  ? 'border-orange-500 bg-orange-50 text-orange-900' 
-                                  : 'border-gray-200 hover:border-gray-300 bg-white text-gray-700'
-                                }
-                                ${isValidUrl ? 'opacity-100' : 'opacity-0'}
-                              `}
-                              style={{
-                                transitionDelay: `${150 + index * 30}ms`,
-                                transition: 'all 0.3s ease-in-out'
-                              }}
+                          <div className="flex-1 text-body-input text-accent-black">
+                            Select which site to clone from the results below
+                          </div>
+
+                          <button
+                            onClick={(e) => {
+                              e.preventDefault();
+                              setIsFadingOut(true);
+                              setTimeout(() => {
+                                setSearchResults([]);
+                                setHasSearched(false);
+                                setShowSearchTiles(false);
+                                setIsFadingOut(false);
+                                setUrl('');
+                              }, 500);
+                            }}
+                            className="button relative rounded-10 px-12 py-8 text-label-medium font-medium flex items-center justify-center gap-6 bg-gray-100 hover:bg-gray-200 text-gray-700 active:scale-[0.995] transition-all"
+                          >
+                            <svg
+                              width="16"
+                              height="16"
+                              viewBox="0 0 16 16"
+                              fill="none"
+                              xmlns="http://www.w3.org/2000/svg"
+                              className="opacity-60"
                             >
-                              {style.name}
-                            </button>
-                          ))}
-                        </div>
-                      </div>
+                              <path d="M14 14L10 10M11 6.5C11 9 9 11 6.5 11C4 11 2 9 2 6.5C2 4 4 2 6.5 2C9 2 11 4 11 6.5Z" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
+                            </svg>
+                            <span>Search Again</span>
+                          </button>
+                        </>
+                      ) : (
+                        <>
+                          {isURL(url) ? (
+                            <svg
+                              width="20"
+                              height="20"
+                              viewBox="0 0 20 20"
+                              fill="none"
+                              xmlns="http://www.w3.org/2000/svg"
+                              className="opacity-40 flex-shrink-0"
+                            >
+                              <rect x="3" y="3" width="14" height="14" rx="2" stroke="currentColor" strokeWidth="1.5"/>
+                              <path d="M7 10L9 12L13 8" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+                            </svg>
+                          ) : (
+                            <svg
+                              width="20"
+                              height="20"
+                              viewBox="0 0 20 20"
+                              fill="none"
+                              xmlns="http://www.w3.org/2000/svg"
+                              className="opacity-40 flex-shrink-0"
+                            >
+                              <circle cx="8.5" cy="8.5" r="5.5" stroke="currentColor" strokeWidth="1.5"/>
+                              <path d="M12.5 12.5L16.5 16.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
+                            </svg>
+                          )}
+                          <input
+                            className="flex-1 bg-transparent text-body-input text-accent-black placeholder:text-black-alpha-48 focus:outline-none focus:ring-0 focus:border-transparent"
+                            placeholder="Enter URL or search term..."
+                            type="text"
+                            value={url}
+                            disabled={isSearching}
+                            onChange={(e) => {
+                              const value = e.target.value;
+                              setUrl(value);
+                              setIsValidUrl(validateUrl(value));
+                              if (value.trim() === "") {
+                                setShowSearchTiles(false);
+                                setHasSearched(false);
+                                setSearchResults([]);
+                              }
+                            }}
+                            onKeyDown={(e) => {
+                              if (e.key === "Enter" && !isSearching) {
+                                e.preventDefault();
+                                handleSubmit();
+                              }
+                            }}
+                            onFocus={() => {
+                              if (url.trim() && !isURL(url) && searchResults.length > 0) {
+                                setShowSearchTiles(true);
+                              }
+                            }}
+                          />
+                          <div
+                            onClick={(e) => {
+                              e.preventDefault();
+                              if (!isSearching) {
+                                handleSubmit();
+                              }
+                            }}
+                            className={isSearching ? 'pointer-events-none' : ''}
+                          >
+                            <HeroInputSubmitButton
+                              dirty={url.length > 0}
+                              buttonText={isURL(url) ? 'Scrape Site' : 'Search'}
+                              disabled={isSearching}
+                            />
+                          </div>
+                        </>
+                      )}
+                    </div>
 
-                      {/* Model Selector Dropdown and Additional Instructions */}
-                      <div className={`flex gap-3 mt-2 pb-4 transition-all duration-300 transform ${
-                        isValidUrl ? 'translate-y-0 opacity-100' : '-translate-y-2 opacity-0'
-                      }`} style={{ transitionDelay: '400ms' }}>
-                        {/* Model Dropdown */}
-                        <select
-                          value={selectedModel}
-                          onChange={(e) => setSelectedModel(e.target.value)}
-                          className="px-3 py-2.5 text-[10px] font-medium text-gray-700 bg-white rounded border border-gray-200 focus:border-orange-500 focus:outline-none focus:ring-1 focus:ring-orange-500"
-                        >
-                          {models.map((model) => (
-                            <option key={model.id} value={model.id}>
-                              {model.name}
-                            </option>
-                          ))}
-                        </select>
-                        
-                        {/* Additional Instructions */}
-                        <input
-                          type="text"
-                          className="flex-1 px-3 py-2.5 text-[10px] text-gray-700 bg-gray-50 rounded border border-gray-200 focus:border-orange-500 focus:outline-none focus:ring-1 focus:ring-orange-500 placeholder:text-gray-400"
-                          placeholder="Additional instructions (optional)"
-                          onChange={(e) => sessionStorage.setItem('additionalInstructions', e.target.value)}
-                        />
+                    {/* Options Section */}
+                    <div className={`overflow-hidden transition-all duration-500 ease-in-out ${
+                      isValidUrl ? 'max-h-[200px] opacity-100' : 'max-h-0 opacity-0'
+                    }`}>
+                      <div className="p-[28px]">
+                        <div className="border-t border-gray-100 bg-white">
+                          <div className={`mb-2 pt-4 transition-all duration-300 transform ${
+                            isValidUrl ? 'translate-y-0 opacity-100' : '-translate-y-2 opacity-0'
+                          }`} style={{ transitionDelay: '100ms' }}>
+                            <div className="grid grid-cols-4 gap-1">
+                              {styles.map((style, index) => (
+                                <button
+                                  key={style.id}
+                                  onClick={() => setSelectedStyle(style.id)}
+                                  className={`
+                                    py-2.5 px-2 rounded text-[10px] font-medium border transition-all text-center
+                                    ${selectedStyle === style.id
+                                      ? 'border-orange-500 bg-orange-50 text-orange-900'
+                                      : 'border-gray-200 hover:border-gray-300 bg-white text-gray-700'
+                                    }
+                                    ${isValidUrl ? 'opacity-100' : 'opacity-0'}
+                                  `}
+                                  style={{
+                                    transitionDelay: `${150 + index * 30}ms`,
+                                    transition: 'all 0.3s ease-in-out'
+                                  }}
+                                >
+                                  {style.name}
+                                </button>
+                              ))}
+                            </div>
+                          </div>
+
+                          <div className={`flex gap-3 mt-2 pb-4 transition-all duration-300 transform ${
+                            isValidUrl ? 'translate-y-0 opacity-100' : '-translate-y-2 opacity-0'
+                          }`} style={{ transitionDelay: '400ms' }}>
+                            <select
+                              value={selectedModel}
+                              onChange={(e) => setSelectedModel(e.target.value)}
+                              className="px-3 py-2.5 text-[10px] font-medium text-gray-700 bg-white rounded border border-gray-200 focus:border-orange-500 focus:outline-none focus:ring-1 focus:ring-orange-500"
+                            >
+                              {models.map((model) => (
+                                <option key={model.id} value={model.id}>
+                                  {model.name}
+                                </option>
+                              ))}
+                            </select>
+
+                            <input
+                              type="text"
+                              className="flex-1 px-3 py-2.5 text-[10px] text-gray-700 bg-gray-50 rounded border border-gray-200 focus:border-orange-500 focus:outline-none focus:ring-1 focus:ring-orange-500 placeholder:text-gray-400"
+                              placeholder="Additional instructions (optional)"
+                              onChange={(e) => sessionStorage.setItem('additionalInstructions', e.target.value)}
+                            />
+                          </div>
+                        </div>
                       </div>
                     </div>
                   </div>
                 </div>
 
-                </div>
+                <p className="text-center text-body-small text-black-alpha-48 mt-4">
+                  Already have a Spring account? <Link href="#" className="underline">Log in</Link>
+                </p>
+              </div>
 
-                <div className="h-248 top-84 cw-768 pointer-events-none absolute overflow-clip -z-10">
-                  <AsciiExplosion className="-top-200" />
+              {/* Bottom spacer */}
+              <div className="flex-shrink-0 h-16"></div>
+            </div>
+
+            {/* Right Column - Gradient Background */}
+            <div className="w-[40%] relative overflow-hidden rounded-l-[25px]">
+              {/* Gradient background with blur */}
+              <div
+                className="absolute inset-0"
+                style={{
+                  background: 'linear-gradient(135deg, rgba(147, 197, 253, 0.8) 0%, rgba(196, 181, 253, 0.8) 25%, rgba(251, 207, 232, 0.8) 50%, rgba(252, 211, 77, 0.8) 75%, rgba(251, 146, 60, 0.8) 100%)',
+                  filter: 'blur(60px)',
+                }}
+              />
+
+              {/* Grid overlay */}
+              <div className="absolute inset-0 opacity-30">
+                <div className="grid grid-cols-4 grid-rows-8 h-full w-full">
+                  {Array.from({ length: 32 }).map((_, i) => (
+                    <div
+                      key={i}
+                      className="border border-white/40"
+                      style={{
+                        backgroundColor: i % 3 === 0 ? 'rgba(255, 255, 255, 0.44)' : 'transparent',
+                      }}
+                    />
+                  ))}
                 </div>
               </div>
             </div>

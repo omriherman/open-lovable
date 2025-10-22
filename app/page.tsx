@@ -232,6 +232,105 @@ export default function HomePage() {
           </HeaderWrapper>
         </div>
 
+        {/* How to get started Section */}
+        <section className="bg-[#f7f7f3] py-20 relative overflow-hidden">
+          <div className="absolute top-0 cmw-container border-x border-border-faint h-full pointer-events-none" />
+
+          <div className="container px-16 lg:px-56 relative">
+            {/* Header */}
+            <div className="mb-[16px]">
+              <h2 className="text-[24px] font-semibold text-black tracking-[0.72px] mb-[4px]">
+                How to get started
+              </h2>
+              <div className="flex justify-between items-center text-[16px] font-semibold text-[#4d4d4d] tracking-[0.48px] max-w-[746px]">
+                <span>Try Demo flow</span>
+                <span>Connect your own applications</span>
+              </div>
+            </div>
+
+            {/* Cards */}
+            <div className="flex gap-[11px] justify-start mt-[20px]">
+              {/* Card 1 - White with Anthropic */}
+              <div className="bg-[#fcfcfc] border border-[rgba(0,0,0,0.2)] rounded-[20.714px] pl-[17px] pr-[11px] py-[19.727px] w-[220px] h-[220px] flex flex-col gap-[10px]">
+                <div className="flex items-start pl-0 pr-[14.795px] py-0">
+                  <div className="w-[48px] h-[48px] rounded-full overflow-hidden flex-shrink-0 mr-[-14.796px]">
+                    <img src="/assets/anthropic-icon.png" alt="Anthropic" className="w-full h-full object-cover" />
+                  </div>
+                  <div className="absolute right-[11px] w-[29.294px] h-[29.294px] flex-shrink-0">
+                    <img src="/assets/arrow-orange.svg" alt="" className="w-full h-full" />
+                  </div>
+                </div>
+
+                <div className="flex flex-col gap-[11px] items-start justify-center flex-1 text-[#d77655]">
+                  <div className="w-full">
+                    <p className="text-[21.7px] font-medium leading-[28.605px] tracking-[-0.651px] mb-0">
+                      Step 1
+                    </p>
+                    <p className="text-[21.7px] font-light leading-[28.605px] tracking-[-0.651px]">
+                      Connect Claude API Key
+                    </p>
+                  </div>
+                  <p className="text-[21.7px] font-medium leading-[28.605px] tracking-[-0.651px] w-full">
+                    &lt;3 minutes
+                  </p>
+                </div>
+              </div>
+
+              {/* Card 2 - White with Anthropic */}
+              <div className="bg-[#fcfcfc] border border-[rgba(0,0,0,0.2)] rounded-[20.714px] pl-[17px] pr-[11px] py-[19.727px] w-[220px] h-[220px] flex flex-col gap-[10px]">
+                <div className="flex items-start pl-0 pr-[14.795px] py-0">
+                  <div className="w-[48px] h-[48px] rounded-full overflow-hidden flex-shrink-0 mr-[-14.796px]">
+                    <img src="/assets/anthropic-icon.png" alt="Anthropic" className="w-full h-full object-cover" />
+                  </div>
+                  <div className="absolute right-[11px] w-[29.294px] h-[29.294px] flex-shrink-0">
+                    <img src="/assets/arrow-orange.svg" alt="" className="w-full h-full" />
+                  </div>
+                </div>
+
+                <div className="flex flex-col gap-[11px] items-start justify-center flex-1 text-[#d77655]">
+                  <div className="w-full">
+                    <p className="text-[21.7px] font-medium leading-[28.605px] tracking-[-0.651px] mb-0">
+                      Step 1
+                    </p>
+                    <p className="text-[21.7px] font-light leading-[28.605px] tracking-[-0.651px]">
+                      Connect Claude API Key
+                    </p>
+                  </div>
+                  <p className="text-[21.7px] font-medium leading-[28.605px] tracking-[-0.651px] w-full">
+                    &lt;3 minutes
+                  </p>
+                </div>
+              </div>
+
+              {/* Card 3 - Dark with GitHub */}
+              <div className="bg-[#353531] rounded-[20.714px] px-[24px] py-[20px] w-[220px] h-[220px] flex flex-col gap-[10px]">
+                <div className="flex items-start pl-0 pr-[14.795px] py-0">
+                  <div className="w-[48px] h-[48px] flex-shrink-0 mr-[-14.796px]">
+                    <img src="/assets/github-icon.png" alt="GitHub" className="w-full h-full" />
+                  </div>
+                  <div className="absolute right-[24px] w-[29.294px] h-[29.294px] flex-shrink-0">
+                    <img src="/assets/arrow-white.svg" alt="" className="w-full h-full" />
+                  </div>
+                </div>
+
+                <div className="flex flex-col gap-[11px] items-start justify-center flex-1 text-white">
+                  <div className="w-full">
+                    <p className="text-[21.7px] font-medium leading-[28.605px] tracking-[-0.651px] mb-0">
+                      Step 2
+                    </p>
+                    <p className="text-[21.7px] font-light leading-[28.605px] tracking-[-0.651px]">
+                      Connect Claude API Key
+                    </p>
+                  </div>
+                  <p className="text-[21.7px] font-medium leading-[28.605px] tracking-[-0.651px] w-full">
+                    &lt;1 minute
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
         {/* Hero Section */}
         <section className="overflow-x-clip" id="home-hero">
           <div className="pt-28 lg:pt-254 lg:-mt-100 pb-115 relative" id="hero-content">

@@ -232,6 +232,97 @@ export default function HomePage() {
           </HeaderWrapper>
         </div>
 
+        {/* How to get started Section */}
+        <section className="relative py-20">
+          <div className="max-w-[900px] mx-auto px-16">
+            {/* Container with background */}
+            <div className="bg-[#F7F7F3] rounded-[16px] overflow-hidden relative px-[31px] py-[20px]">
+              {/* Header */}
+              <div className="flex flex-col gap-[4px] mb-[30px]">
+                <h2 className="text-[24px] font-semibold text-black tracking-[0.72px]">
+                  How to get started
+                </h2>
+                <div className="flex justify-end">
+                  <p className="text-[16px] font-semibold text-[#4D4D4D] tracking-[0.48px]">
+                    Connect your own applications
+                  </p>
+                </div>
+              </div>
+
+              {/* Cards Container */}
+              <div className="flex gap-[20px] justify-center">
+                {/* Step 1 Card - Light */}
+                <div className="bg-[#FCFCFC] border border-[rgba(0,0,0,0.2)] border-solid rounded-[20.714px] w-[220px] h-[220px] flex flex-col gap-[10px]" style={{ paddingLeft: '17px', paddingRight: '11px', paddingTop: '19.727px', paddingBottom: '19.727px' }}>
+                  {/* Icon Row */}
+                  <div className="flex items-start" style={{ paddingRight: '14.795px' }}>
+                    <div className="w-[48px] h-[48px] rounded-full overflow-hidden flex-shrink-0">
+                      <img
+                        src="/assets/onboarding-icon-step1.png"
+                        alt="Step 1"
+                        className="w-full h-full object-cover rounded-full"
+                      />
+                    </div>
+                    <div className="ml-auto w-[29px] h-[29px] flex items-center justify-center rotate-[40.499deg]">
+                      <svg width="29" height="29" viewBox="0 0 29 29" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M14.5 7L14.5 22M14.5 7L20 12.5M14.5 7L9 12.5" stroke="#D77655" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                      </svg>
+                    </div>
+                  </div>
+
+                  {/* Text Content */}
+                  <div className="flex flex-col gap-[11px] items-start justify-center flex-1">
+                    <div>
+                      <p className="text-[21.7px] font-medium text-[#D77655] leading-[28.605px] tracking-[-0.651px] mb-0">
+                        Step 1
+                      </p>
+                      <p className="text-[21.7px] font-light text-[#D77655] leading-[28.605px] tracking-[-0.651px]">
+                        Connect Claude API Key
+                      </p>
+                    </div>
+                    <p className="text-[21.7px] font-medium text-[#D77655] leading-[28.605px] tracking-[-0.651px]">
+                      &lt;3 minutes
+                    </p>
+                  </div>
+                </div>
+
+                {/* Step 2 Card - Dark */}
+                <div className="bg-[#353531] rounded-[21px] w-[220px] h-[220px] px-[24px] py-[20px] flex flex-col gap-[10px]">
+                  {/* Icon Row */}
+                  <div className="flex items-start" style={{ paddingRight: '14.795px' }}>
+                    <div className="w-[48px] h-[48px] rounded-full overflow-hidden flex-shrink-0">
+                      <img
+                        src="/assets/onboarding-icon-step2.png"
+                        alt="Step 2"
+                        className="w-full h-full object-cover rounded-full"
+                      />
+                    </div>
+                    <div className="ml-auto w-[29px] h-[29px] flex items-center justify-center rotate-[40.499deg]">
+                      <svg width="29" height="29" viewBox="0 0 29 29" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M14.5 7L14.5 22M14.5 7L20 12.5M14.5 7L9 12.5" stroke="#FFFFFF" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                      </svg>
+                    </div>
+                  </div>
+
+                  {/* Text Content */}
+                  <div className="flex flex-col gap-[11px] items-start justify-center flex-1">
+                    <div>
+                      <p className="text-[21.7px] font-medium text-white leading-[28.605px] tracking-[-0.651px] mb-0">
+                        Step 2
+                      </p>
+                      <p className="text-[21.7px] font-light text-white leading-[28.605px] tracking-[-0.651px]">
+                        Connect Claude API Key
+                      </p>
+                    </div>
+                    <p className="text-[21.7px] font-medium text-white leading-[28.605px] tracking-[-0.651px]">
+                      &lt;1 minute
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
         {/* Hero Section */}
         <section className="overflow-x-clip" id="home-hero">
           <div className="pt-28 lg:pt-254 lg:-mt-100 pb-115 relative" id="hero-content">

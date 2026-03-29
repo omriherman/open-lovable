@@ -256,8 +256,13 @@ export const encryptText = (
 
 export default function HomeHeroTitle() {
   return (
-    <h1 className="text-title-h1 mx-auto text-center [&_span]:text-heat-100 mb-12 lg:mb-16">
-     Open Lovable <span>v2</span>
-    </h1>
+    <div className="mx-auto text-center mb-8 lg:mb-12">
+      <h1 className="text-[56px] lg:text-[96px] font-bold leading-[1.1] tracking-tight mb-8 lg:mb-12 [&_span]:text-heat-100 animate-fade-in">
+        Open Lovable <span>v2</span>
+      </h1>
+      <p className="text-[18px] lg:text-[24px] text-black-alpha-64 max-w-[600px] mx-auto leading-relaxed font-light">
+        Transform any website into structured data in seconds
+      </p>
+    </div>
   );
 }

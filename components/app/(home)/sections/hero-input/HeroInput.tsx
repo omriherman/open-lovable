@@ -15,20 +15,20 @@ export default function HeroInput() {
   const [url, setUrl] = useState<string>("");
 
   return (
-    <div className="max-w-552 mx-auto w-full z-[11] lg:z-[2] rounded-20 lg:-mt-76">
+    <div className="max-w-[680px] mx-auto w-full z-[11] lg:z-[2] rounded-[24px] lg:-mt-76 transition-all duration-500 hover:scale-[1.02]">
       <div
-        className="overlay bg-accent-white"
+        className="overlay bg-white/80 backdrop-blur-xl"
         style={{
           boxShadow:
-            "0px 0px 44px 0px rgba(0, 0, 0, 0.02), 0px 88px 56px -20px rgba(0, 0, 0, 0.03), 0px 56px 56px -20px rgba(0, 0, 0, 0.02), 0px 32px 32px -20px rgba(0, 0, 0, 0.03), 0px 16px 24px -12px rgba(0, 0, 0, 0.03), 0px 0px 0px 1px rgba(0, 0, 0, 0.05), 0px 0px 0px 10px #F9F9F9",
+            "0px 0px 60px 0px rgba(0, 0, 0, 0.04), 0px 100px 80px -20px rgba(0, 0, 0, 0.08), 0px 60px 60px -20px rgba(0, 0, 0, 0.05), 0px 40px 40px -20px rgba(0, 0, 0, 0.04), 0px 20px 30px -12px rgba(0, 0, 0, 0.03), 0px 0px 0px 1px rgba(0, 0, 0, 0.06), 0px 0px 0px 12px rgba(249, 249, 249, 0.5)",
         }}
       />
 
-      <label className="p-16 flex gap-8 items-center w-full relative border-b border-black-alpha-5">
+      <label className="p-20 flex gap-10 items-center w-full relative border-b border-black-alpha-5 group">
         <Globe />
 
         <input
-          className="w-full bg-transparent text-body-input text-accent-black placeholder:text-black-alpha-48"
+          className="w-full bg-transparent text-[18px] text-accent-black placeholder:text-black-alpha-48 focus:outline-none transition-all"
           placeholder="https://example.com"
           type="text"
           value={url}
@@ -45,7 +45,7 @@ export default function HeroInput() {
         />
       </label>
 
-      <div className="p-10 flex justify-between items-center relative">
+      <div className="p-12 flex justify-between items-center relative">
         <HeroInputTabs
           setTab={setTab}
           tab={tab}
